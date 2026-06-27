@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"math"
+	"sort"
 	"time"
 
 	"cars-factory/internal/model"
@@ -146,6 +148,17 @@ func (s *Service) GetPercentageModelAtCenter(ctx context.Context) ([]CenterRepor
 		}
 		reports = append(reports, report)
 	}
+
+	sort.Slice(reports, func(i, j int) bool {
+		return reports[i].CenterID < reports[j].CenterID
+	})
+
+	for i := range reports {
+		for modelName, pct := range reports[i].Models {
+			reports[i].Models[modelName] = math.Round(pct*100) / 100
+		}
+	}
+
 	return reports, nil
 }
 

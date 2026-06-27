@@ -113,16 +113,15 @@ func TestGetPercentageModelAtCenter(t *testing.T) {
 		t.Fatalf("expected 2 center reports, got %d", len(reports))
 	}
 
-	for _, r := range reports {
-		if r.CenterID == 1 {
-			pct, ok := r.Models["Sedan"]
-			if !ok {
-				t.Fatal("expected Sedan in Centro Norte models")
-			}
-			if pct < 66.66 || pct > 66.67 {
-				t.Errorf("expected ~66.67%%, got %f", pct)
-			}
-		}
+	if reports[0].CenterID != 1 || reports[1].CenterID != 2 {
+		t.Errorf("expected order [1,2], got [%d,%d]", reports[0].CenterID, reports[1].CenterID)
+	}
+	pct, ok := reports[0].Models["Sedan"]
+	if !ok {
+		t.Fatal("expected Sedan in Centro Norte models")
+	}
+	if pct != 66.67 {
+		t.Errorf("expected 66.67, got %f", pct)
 	}
 }
 
