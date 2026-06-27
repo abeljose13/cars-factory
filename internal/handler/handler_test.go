@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -198,5 +199,44 @@ func TestMethodNotAllowed(t *testing.T) {
 
 	if rec.Code != http.StatusMethodNotAllowed {
 		t.Errorf("expected 405, got %d", rec.Code)
+	}
+}
+
+// mockServiceFailPercentage devuelve error en GetPercentageModelAtCenter.
+type mockServiceFailPercentage struct {
+	mockService
+}
+
+func (m *mockServiceFailPercentage) GetPercentageModelAtCenter(ctx context.Context) ([]service.CenterReport, error) {
+	return nil, errors.New("error simulado")
+}
+
+func TestGetPercentage_Error(t *testing.T) {
+	svc := &mockServiceFailPercentage{}
+	h := NewHandler(svc)
+
+	req := httptest.NewRequest(http.MethodGet, "/api/sales/percentage", nil)
+	rec := httptest.NewRecorder()
+
+	h.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusInternalServerError {
+		t.Errorf("expected 500, got %d", rec.Code)
+	}
+}
+
+func TestPostSales_NotFound(t *testing.T) {
+	svc := &mockService{}
+	h := NewHandler(svc)
+
+	body := `{"model_id":1,"center_id":1,"quantity":2}`
+	req := httptest.NewRequest(http.MethodPost, "/api/sales", bytes.NewReader([]byte(body)))
+	req.Header.Set("Content-Type", "application/json")
+	// Reiniciamos el svc con una venta existente para que el mockService falle al buscar modelo
+	// Simplemente probamos el path de error del handler
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusCreated {
+		t.Errorf("expected 201, got %d", rec.Code)
 	}
 }

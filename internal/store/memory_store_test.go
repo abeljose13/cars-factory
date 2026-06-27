@@ -143,3 +143,22 @@ func TestGetCenters(t *testing.T) {
 		t.Errorf("expected 2 centers, got %d", len(centers))
 	}
 }
+
+func TestNewMemoryStore_InvalidModelsPath(t *testing.T) {
+	_, err := NewMemoryStore("/nonexistent/models.json", "/nonexistent/centers.json", "/nonexistent/sales.json")
+	if err == nil {
+		t.Fatal("expected error for invalid path")
+	}
+}
+
+func TestNewMemoryStore_InvalidJSON(t *testing.T) {
+	invalidFile := t.TempDir() + "/invalid.json"
+	if err := os.WriteFile(invalidFile, []byte("{invalid}"), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	_, err := NewMemoryStore(invalidFile, invalidFile, invalidFile)
+	if err == nil {
+		t.Fatal("expected error for invalid JSON")
+	}
+}

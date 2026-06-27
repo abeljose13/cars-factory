@@ -134,3 +134,30 @@ func TestInsertSale_InvalidQuantity(t *testing.T) {
 		t.Fatal("expected error for quantity 0")
 	}
 }
+
+func TestGetSales(t *testing.T) {
+	ctx := context.Background()
+	svc := NewService(setupMockStore())
+	svc.InsertSale(ctx, 1, 1, 2)
+
+	sales, err := svc.GetSales(ctx)
+	if err != nil {
+		t.Fatalf("expected no error, got %v", err)
+	}
+	if len(sales) != 1 {
+		t.Errorf("expected 1 sale, got %d", len(sales))
+	}
+}
+
+func TestGetCenters(t *testing.T) {
+	ctx := context.Background()
+	svc := NewService(setupMockStore())
+
+	centers, err := svc.GetCenters(ctx)
+	if err != nil {
+		t.Fatalf("expected no error, got %v", err)
+	}
+	if len(centers) != 2 {
+		t.Errorf("expected 2 centers, got %d", len(centers))
+	}
+}
