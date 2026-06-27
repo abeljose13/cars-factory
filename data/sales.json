@@ -1,0 +1,14 @@
+[
+  {"id": 1,  "model_id": 1, "center_id": 1, "quantity": 2, "total": 16000.00,  "created_at": "2026-01-15T10:00:00Z"},
+  {"id": 2,  "model_id": 2, "center_id": 1, "quantity": 1, "total": 9500.00,   "created_at": "2026-01-20T14:30:00Z"},
+  {"id": 3,  "model_id": 4, "center_id": 1, "quantity": 1, "total": 19474.00,  "created_at": "2026-02-05T09:15:00Z"},
+  {"id": 4,  "model_id": 1, "center_id": 2, "quantity": 3, "total": 24000.00,  "created_at": "2026-02-10T11:00:00Z"},
+  {"id": 5,  "model_id": 3, "center_id": 2, "quantity": 1, "total": 12500.00,  "created_at": "2026-02-15T16:45:00Z"},
+  {"id": 6,  "model_id": 2, "center_id": 2, "quantity": 2, "total": 19000.00,  "created_at": "2026-03-01T08:30:00Z"},
+  {"id": 7,  "model_id": 3, "center_id": 3, "quantity": 2, "total": 25000.00,  "created_at": "2026-03-10T13:20:00Z"},
+  {"id": 8,  "model_id": 4, "center_id": 3, "quantity": 1, "total": 19474.00,  "created_at": "2026-03-15T10:00:00Z"},
+  {"id": 9,  "model_id": 1, "center_id": 3, "quantity": 1, "total": 8000.00,   "created_at": "2026-04-01T15:00:00Z"},
+  {"id": 10, "model_id": 2, "center_id": 4, "quantity": 1, "total": 9500.00,   "created_at": "2026-04-10T09:00:00Z"},
+  {"id": 11, "model_id": 3, "center_id": 4, "quantity": 1, "total": 12500.00,  "created_at": "2026-04-20T12:30:00Z"},
+  {"id": 12, "model_id": 4, "center_id": 4, "quantity": 1, "total": 19474.00,  "created_at": "2026-05-01T17:00:00Z"}
+]

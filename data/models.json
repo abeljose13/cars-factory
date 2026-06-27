@@ -1,0 +1,6 @@
+[
+  {"id": 1, "name": "Sedan", "price": 8000.00, "tax": 0.0},
+  {"id": 2, "name": "SUV", "price": 9500.00, "tax": 0.0},
+  {"id": 3, "name": "Offroad", "price": 12500.00, "tax": 0.0},
+  {"id": 4, "name": "Sport", "price": 18200.00, "tax": 0.07}
+]
